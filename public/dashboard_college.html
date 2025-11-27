@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Dashboard - OrbitUp</title>
+    <link rel="stylesheet" href="/orbit.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body onload="loadCollegeDashboard()">
+    <nav>
+        <a href="index.html" class="logo">OrbitUp</a>
+        <div class="nav-links">
+            <a href="competitions.html" class="nav-item">Competitions</a>
+            <a href="hackathons.html" class="nav-item">Hackathons</a>
+            <a href="events.html" class="nav-item">Events</a>
+            <a href="internships.html" class="nav-item">Internships</a>
+
+            <div class="profile-menu">
+                <a href="profile.html" class="profile-btn">
+                    <span id="userName">College</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="grid" style="grid-template-columns: 350px 1fr; gap: 2rem;">
+            <!-- Post Event Form -->
+            <div>
+                <div class="card">
+                    <h3>Post New Event</h3>
+                    <p>Create a hackathon, competition, or workshop.</p>
+                    <form id="postEventForm" onsubmit="postEvent(event)">
+                        <div class="form-group">
+                            <label>Event Title</label>
+                            <input type="text" id="eventTitle" placeholder="e.g. Annual Hackathon 2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="eventCategory" required>
+                                <option value="event">General Event</option>
+                                <option value="hackathon">Hackathon</option>
+                                <option value="competition">Competition</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="eventDesc" rows="4" placeholder="Describe the event..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Post Event</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Events & Registrations -->
+            <div>
+                <div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                    <div class="card"
+                        style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); border-color: var(--primary-color);">
+                        <h3>Total Events</h3>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--text-color); margin-bottom: 0;"><span
+                                id="totalEvents">0</span></p>
+                    </div>
+                    <div class="card"
+                        style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border-color: var(--success-color);">
+                        <h3>Total Registrations</h3>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--text-color); margin-bottom: 0;"><span
+                                id="totalRegistrations">0</span>
+                        </p>
+                    </div>
+                </div>
+
+                <h2 style="margin-bottom: 1rem;">My Posted Events</h2>
+                <div id="myEventsList" class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                    <!-- Events loaded here -->
+                </div>
+
+                <h2 style="margin-bottom: 1rem;">Recent Registrations</h2>
+                <div class="card">
+                    <ul id="registrationsList" style="list-style: none; padding: 0;">
+                        <!-- Registrations loaded here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

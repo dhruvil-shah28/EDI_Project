@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - OrbitUp</title>
+    <link rel="stylesheet" href="/orbit.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body onload="loadStudentDashboard()">
+    <nav>
+        <a href="index.html" class="logo">OrbitUp</a>
+        <div class="nav-links">
+            <a href="dashboard_student.html" class="nav-item">Home</a>
+            <a href="competitions.html" class="nav-item">Competitions</a>
+            <a href="hackathons.html" class="nav-item">Hackathons</a>
+            <a href="events.html" class="nav-item">Events</a>
+            <a href="internships.html" class="nav-item">Internships</a>
+
+            <div class="profile-menu">
+                <a href="profile.html" class="profile-btn">
+                    <span id="userName">Student</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: end;">
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Welcome, <span id="userNameDisplay"
+                        style="color: var(--primary-color);">Student</span>!</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Ready to explore new opportunities today?</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <div class="card"
+                    style="padding: 1rem 1.5rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); border-color: var(--primary-color); min-width: 160px;">
+                    <h3 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.25rem;">Registrations</h3>
+                    <p style="font-size: 2rem; font-weight: 700; color: var(--text-color); margin-bottom: 0;"><span
+                            id="totalRegistrations">0</span></p>
+                </div>
+                <div class="card"
+                    style="padding: 1rem 1.5rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border-color: var(--success-color); min-width: 160px;">
+                    <h3 style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.25rem;">Applications</h3>
+                    <p style="font-size: 2rem; font-weight: 700; color: var(--text-color); margin-bottom: 0;"><span
+                            id="totalApplications">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 350px; gap: 2rem;">
+            <!-- Main Content Column -->
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+
+                <!-- Recommendations Section -->
+                <div id="recommendationsSection" style="display: none;">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Recommended for You</h2>
+                    <div id="recommendationsContainer" class="grid"
+                        style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                        <!-- Recommendations loaded here -->
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div id="dashboardContent" class="grid"
+                    style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                    <!-- Content loaded here -->
+                </div>
+            </div>
+
+            <!-- Sidebar Column -->
+            <aside>
+                <div class="card" style="position: sticky; top: 100px;">
+                    <h3
+                        style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                        My Activity</h3>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h4
+                            style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                            Event Registrations
+                            <span class="badge badge-blue" style="font-size: 0.7rem; padding: 2px 6px;"
+                                id="regCountBadge">0</span>
+                        </h4>
+                        <ul id="myRegistrations" style="list-style: none; padding: 0;">
+                            <li style="color: var(--text-muted); font-style: italic;">No registrations yet.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4
+                            style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                            Internship Applications
+                            <span class="badge badge-purple" style="font-size: 0.7rem; padding: 2px 6px;"
+                                id="appCountBadge">0</span>
+                        </h4>
+                        <ul id="myApplications" style="list-style: none; padding: 0;">
+                            <li style="color: var(--text-muted); font-style: italic;">No applications yet.</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                        <h4
+                            style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 1rem;">
+                            My Badges
+                        </h4>
+                        <div id="myBadges" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">No badges
+                                yet.</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

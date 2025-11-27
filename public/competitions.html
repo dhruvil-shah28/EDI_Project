@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitions - OrbitUp</title>
+    <link rel="stylesheet" href="/orbit.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body onload="loadEvents('competition')">
+    <nav>
+        <a href="index.html" class="logo">OrbitUp</a>
+        <div class="nav-links">
+            <!-- <a href="dashboard_student.html" class="nav-item">Home</a> -->
+            <a href="competitions.html" class="nav-item active">Competitions</a>
+            <a href="hackathons.html" class="nav-item">Hackathons</a>
+            <a href="events.html" class="nav-item">Events</a>
+            <a href="internships.html" class="nav-item">Internships</a>
+
+            <div class="profile-menu">
+                <a href="profile.html" class="profile-btn">
+                    <span id="userName">Student</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="margin-bottom: 2rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Competitions</h2>
+            <p style="color: var(--text-muted);">Challenge yourself and win big.</p>
+        </div>
+
+        <div id="eventsList" class="grid">
+            <!-- content loaded via js -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - OrbitUp</title>
+    <link rel="stylesheet" href="/orbit.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">OrbitUp</a>
+
+    </nav>
+
+    <div class="container" style="max-width: 450px; margin-top: 4rem;">
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 1.75rem;">Welcome</h2>
+                <p>Enter your details to access your account</p>
+            </div>
+
+            <div class="tabs"
+                style="justify-content: center; border-bottom: none; background: var(--background-color); padding: 0.5rem; border-radius: var(--border-radius);">
+                <div class="tab active" onclick="switchAuthTab('login')" style="flex: 1; text-align: center;">Login
+                </div>
+                <div class="tab" onclick="switchAuthTab('register')" style="flex: 1; text-align: center;">Register</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name / Organization</label>
+                    <input type="text" id="regName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="regUsername" placeholder="johndoe123" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label>I am a...</label>
+                    <select id="regRole">
+                        <option value="student">Student</option>
+                        <option value="college">College</option>
+                        <option value="company">Company</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create
+                    Account</button>
+            </form>
+            <p id="authMessage"
+                style="margin-top: 1.5rem; text-align: center; color: var(--error-color); font-size: 0.9rem;"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
